@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="tr" class="accent-blue">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egzersizler</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header class="nav">
+      <div class="logo">Workout Guide</div>
+      <div class="nav-actions">
+        <a class="btn-secondary pill" href="index.html">Ana Sayfa</a>
+        <a class="btn pill" href="login.html">Giriş</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="card" style="margin-bottom:24px">
+        <h1 class="title">Egzersiz Kütüphanesi</h1>
+        <input id="filterSearch" class="input" placeholder="Egzersiz ara...">
+      </div>
+      <div id="exGrid" class="grid grid-3"></div>
+    </main>
+
+    <script type="module" src="scripts/exercises.js"></script>
+  </body>
+</html>

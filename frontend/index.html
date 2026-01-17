@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="tr" class="accent-blue">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workout Guide - Profesyonel Fitness Koçun</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header class="nav">
+      <a href="index.html" class="logo" style="text-decoration:none; color:inherit">Workout Guide</a>
+      <div class="nav-actions" id="navAuth">
+        <!-- JS will populate this -->
+        <a class="btn-secondary pill" href="login.html">Giriş Yap</a>
+        <a class="btn pill" href="register.html">Ücretsiz Başla</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- LANDING VIEW (Logged Out) -->
+      <div id="landing-view">
+        <section class="hero" style="padding-top:0">
+          <div class="container">
+            <h1>Hedeflerine Ulaşmanın<br>En Akıllı Yolu</h1>
+            <p>Bilimsel temelli antrenman programları ve kişiselleştirilmiş beslenme planlarıyla vücudunu dönüştür.</p>
+            <div style="display:flex; gap:16px; justify-content:center">
+              <a href="register.html" class="btn" style="padding:16px 32px; font-size:16px">Hemen Başla</a>
+              <a href="#features" class="btn-secondary" style="padding:16px 32px; font-size:16px">Keşfet</a>
+            </div>
+          </div>
+        </section>
+
+        <div id="features" class="grid grid-3">
+          <a href="profile.html" class="card" style="text-align:center; display:block; text-decoration:none">
+            <div style="font-size:48px; margin-bottom:16px">🏋️‍♂️</div>
+            <h2 class="title" style="font-size:24px">Akıllı Programlar</h2>
+            <p class="subtitle">Hedefine (kilo alma, yağ yakma) ve seviyene uygun otomatik program oluştur.</p>
+          </a>
+          <a href="profile.html" class="card" style="text-align:center; display:block; text-decoration:none">
+            <div style="font-size:48px; margin-bottom:16px">🥗</div>
+            <h2 class="title" style="font-size:24px">Beslenme Planı</h2>
+            <p class="subtitle">Kalori ve makro ihtiyaçlarını hesapla, örnek öğünlerle beslenmeni düzenle.</p>
+          </a>
+          <a href="progress.html" class="card" style="text-align:center; display:block; text-decoration:none">
+            <div style="font-size:48px; margin-bottom:16px">📊</div>
+            <h2 class="title">Gelişim Takibi</h2>
+            <p class="subtitle">Profilini güncelle, ilerlemeni kaydet ve hedefine adım adım yaklaş.</p>
+          </a>
+        </div>
+
+        <div class="section">
+          <div class="card" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:24px">
+            <div>
+              <h3 class="title">Hazır mısın?</h3>
+              <p class="subtitle" style="margin:0">Binlerce egzersiz ve sana özel planlar seni bekliyor.</p>
+            </div>
+            <a href="login.html" class="btn">Giriş Yap</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- DASHBOARD VIEW (Logged In) -->
+      <div id="dashboard-view" style="display:none">
+        <div class="hero" style="padding: 40px 0; text-align: left;">
+          <h1 id="welcomeMsg">Hoş geldin</h1>
+          <p>Bugün ne yapmak istersin?</p>
+        </div>
+
+        <div class="grid grid-3">
+          <a href="profile.html" class="card" style="display:block; text-decoration:none; color:inherit">
+            <div style="font-size:40px; margin-bottom:16px">👤</div>
+            <h2 class="title">Profilim & Planım</h2>
+            <p class="subtitle">Vücut analizi, beslenme ve antrenman programını yönet.</p>
+            <div class="btn" style="width:100%; text-align:center">Profile Git</div>
+          </a>
+
+          <a href="exercises.html" class="card" style="display:block; text-decoration:none; color:inherit">
+            <div style="font-size:40px; margin-bottom:16px">💪</div>
+            <h2 class="title">Egzersizler</h2>
+            <p class="subtitle">Kütüphanedeki tüm hareketleri keşfet ve nasıl yapıldığını öğren.</p>
+            <div class="btn btn-secondary" style="width:100%; text-align:center">Keşfet</div>
+          </a>
+
+          <a href="progress.html" class="card" style="display:block; text-decoration:none; color:inherit">
+            <div style="font-size:40px; margin-bottom:16px">📈</div>
+            <h2 class="title">Gelişim Takibi</h2>
+            <p class="subtitle">Kilo ve vücut değişimini grafiklerle takip et.</p>
+            <div class="btn btn-secondary" style="width:100%; text-align:center">İncele</div>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <script type="module">
+      const token = localStorage.getItem('token');
+      let user = {};
+      try {
+        const u = localStorage.getItem('user');
+        if (u && u !== 'undefined') user = JSON.parse(u);
+      } catch (e) {
+        console.error('User parse error', e);
+      }
+
+      const showDashboard = () => {
+        document.getElementById('landing-view').style.display = 'none';
+        document.getElementById('dashboard-view').style.display = 'block';
+        
+        // Update Nav
+        const navAuth = document.getElementById('navAuth');
+        if (navAuth) {
+          navAuth.innerHTML = `
+            <a class="btn pill" href="profile.html">Profilim</a>
+            <button id="logoutBtn" class="btn-secondary pill" style="margin-left:8px">Çıkış</button>
+          `;
+          // Logout Listener
+          document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            location.reload();
+          });
+        }
+
+        // Update Welcome Message
+        if (user.name) {
+          const w = document.getElementById('welcomeMsg');
+          if (w) w.textContent = `Hoş geldin, ${user.name}`;
+        }
+      };
+
+      if (token) {
+        // Use requestAnimationFrame to ensure DOM paint if needed, but usually immediate is fine.
+        // We'll just run it.
+        showDashboard();
+      } else {
+        document.getElementById('landing-view').style.display = 'block';
+        document.getElementById('dashboard-view').style.display = 'none';
+      }
+      
+      // Smooth Scroll for Landing Links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    </script>
+  </body>
+</html>

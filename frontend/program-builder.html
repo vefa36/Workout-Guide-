@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr" class="accent-teal">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Oluştur</title>
+    <link rel="stylesheet" href="styles/main.css">
+  </head>
+  <body>
+    <header class="nav">
+      <div class="logo">Workout Guide</div>
+      <div class="nav-actions">
+        <a class="btn-secondary pill" href="index.html">Ana Sayfa</a>
+        <a class="btn pill" href="login.html">Giriş</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="card">
+        <h2 class="title">Program Bilgileri</h2>
+        <form id="programForm" class="form">
+          <input id="programName" class="input" placeholder="Program Adı">
+          <select id="programGoal" class="input">
+            <option value="strength">Güç</option>
+            <option value="fat_loss">Yağ Kaybı</option>
+            <option value="hypertrophy">Hipertrofi</option>
+          </select>
+          <select id="programLevel" class="input">
+            <option value="beginner">Başlangıç</option>
+            <option value="intermediate">Orta</option>
+            <option value="advanced">İleri</option>
+          </select>
+          <button class="btn" type="submit">Kaydet</button>
+        </form>
+        <div id="selectedInfo" class="subtitle" style="margin-top:10px">Seçilen egzersiz: 0</div>
+      </div>
+
+      <div class="card">
+        <h2 class="title">Egzersizler</h2>
+        <div id="exerciseList" class="grid grid-3"></div>
+        <div id="selectedList" class="grid grid-3" style="margin-top:12px"></div>
+      </div>
+    </main>
+
+    <script type="module" src="scripts/programBuilder.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "fitness-project",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node backend/server.js",
+    "db:migrate": "node backend/src/utils/seedRunner.js --migrate",
+    "db:seed": "node backend/src/utils/seedRunner.js --seed"
+  }
+}

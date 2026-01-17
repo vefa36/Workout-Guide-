@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr" class="accent-blue">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gelişim Takibi - Workout Guide</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="logo" onclick="location.href='index.html'" style="cursor:pointer">Workout Guide</div>
+      <div class="nav-actions">
+        <a class="btn-secondary pill" href="index.html">Ana Sayfa</a>
+        <a class="btn pill" href="profile.html">Profilim</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="section-header">
+        <h1 class="title">Gelişim Takibi</h1>
+        <p class="subtitle">Vücut ölçümlerini kaydet ve grafiklerle değişimini izle.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <!-- Input Form -->
+        <div class="card">
+          <h2 class="title">Yeni Ölçüm Ekle</h2>
+          <form id="progressForm">
+            <div class="form-group">
+              <label>Tarih</label>
+              <input type="date" id="pDate" required>
+            </div>
+            <div class="form-group">
+              <label>Kilo (kg)</label>
+              <input type="number" id="pWeight" step="0.1" placeholder="Örn: 75.5" required>
+            </div>
+            <div class="form-group">
+              <label>Yağ Oranı (%) (İsteğe bağlı)</label>
+              <input type="number" id="pBodyFat" step="0.1" placeholder="Örn: 15">
+            </div>
+            <div class="form-group">
+              <label>Notlar</label>
+              <input type="text" id="pNotes" placeholder="Kısa not ekle...">
+            </div>
+            <button type="submit" class="btn" style="width:100%">Kaydet</button>
+          </form>
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="card">
+          <h2 class="title">Özet Durum</h2>
+          <div id="statsContainer" style="display:flex; flex-direction:column; gap:16px; justify-content:center; height:100%">
+            <p>Veri yükleniyor...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart Section -->
+      <div class="card" style="margin-top:24px">
+        <h2 class="title">Kilo Değişimi Grafiği</h2>
+        <div style="position: relative; height:400px; width:100%">
+          <canvas id="weightChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Recommendations Section -->
+      <div class="card" style="margin-top:24px; border-left: 4px solid var(--accent)">
+        <h2 class="title">Analiz ve Öneriler</h2>
+        <div id="recommendationText" class="subtitle">
+          Henüz yeterli veri yok. En az iki ölçüm kaydettikten sonra analizleri burada görebilirsin.
+        </div>
+      </div>
+
+    </main>
+
+    <script type="module" src="scripts/progress.js"></script>
+  </body>
+</html>

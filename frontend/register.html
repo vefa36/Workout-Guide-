@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr" class="accent-blue">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kayıt Ol</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header class="nav">
+      <div class="logo">Workout Guide</div>
+      <div class="nav-actions">
+        <a class="btn-secondary pill" href="index.html">Ana Sayfa</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="card" style="max-width:400px; margin:40px auto">
+        <h2 class="title">Kayıt Ol</h2>
+        <form id="registerForm" class="form">
+          <input id="name" class="input" placeholder="Ad Soyad" type="text">
+          <input id="email" class="input" placeholder="E-posta" type="email">
+          <input id="password" class="input" placeholder="Şifre" type="password">
+          <button class="btn" type="submit">Kayıt Ol</button>
+          <div id="msg" class="error"></div>
+          <p class="subtitle" style="margin-top:16px; font-size:14px">
+            Zaten hesabın var mı? <a href="login.html" style="color:var(--accent)">Giriş Yap</a>
+          </p>
+        </form>
+      </div>
+    </main>
+
+    <script type="module" src="scripts/auth.js"></script>
+  </body>
+</html>

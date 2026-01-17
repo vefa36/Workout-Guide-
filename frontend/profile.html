@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="tr" class="accent-blue">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil & Planım</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header class="nav">
+      <div class="logo">Workout Guide</div>
+      <div class="nav-actions">
+        <a class="btn-secondary pill" href="index.html">Ana Sayfa</a>
+        <button id="logoutBtn" class="btn-secondary pill">Çıkış</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="hero" style="padding: 40px 0; text-align: left;">
+        <h1>Senin Dönüşümün</h1>
+        <p>Hedeflerine ulaşmak için sana özel oluşturulan beslenme ve antrenman planını buradan yönet.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <!-- Sol Kolon: Profil Ayarları -->
+        <div class="card">
+          <h2 class="title">Vücut Analizi</h2>
+          <div class="subtitle">En doğru program için bilgilerinizi güncel tutun.</div>
+          <form id="profileForm" class="form">
+            <div class="grid-2" style="gap:12px">
+              <input id="weight" class="input" placeholder="Kilo (kg)" type="number">
+              <input id="height" class="input" placeholder="Boy (cm)" type="number">
+            </div>
+            <div class="grid-2" style="gap:12px">
+              <input id="age" class="input" placeholder="Yaş" type="number">
+              <input id="body_fat" class="input" placeholder="Yağ Oranı % (Opsiyonel)" type="number">
+            </div>
+            
+            <label class="subtitle" style="margin-bottom:4px; display:block">Hedef</label>
+            <select id="goal" class="input">
+              <option value="gain_weight">Kas Kütlesi Kazan (Bulking)</option>
+              <option value="lose_weight">Yağ Yakımı (Cutting)</option>
+              <option value="maintain">Formunu Koru</option>
+            </select>
+
+            <label class="subtitle" style="margin-bottom:4px; display:block">Aktivite Seviyesi</label>
+            <select id="activity_level" class="input">
+              <option value="sedentary">Hareketsiz (Masa başı)</option>
+              <option value="light">Az Hareketli (1-3 gün spor)</option>
+              <option value="moderate">Orta Hareketli (3-5 gün spor)</option>
+              <option value="active">Çok Hareketli (6-7 gün spor)</option>
+            </select>
+
+            <label class="subtitle" style="margin-bottom:4px; display:block">Deneyim</label>
+            <select id="experience" class="input">
+              <option value="beginner">Başlangıç</option>
+              <option value="intermediate">Orta Seviye</option>
+              <option value="advanced">İleri Seviye</option>
+            </select>
+
+            <button class="btn" type="submit">Bilgileri Güncelle</button>
+            <div id="profileMsg" class="success"></div>
+          </form>
+        </div>
+
+        <!-- Sağ Kolon: Aksiyonlar ve Özet -->
+        <div class="grid" style="gap:24px; align-content: start;">
+           <div class="card" style="background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(30,30,30,0.5)); border-color: rgba(59,130,246,0.3);">
+             <h2 class="title">Akıllı Plan Oluşturucu</h2>
+             <p class="subtitle">Profil verilerine göre sana en uygun beslenme ve antrenman programını saniyeler içinde hazırlar.</p>
+             <div class="grid-2">
+               <button id="genProgram" class="btn">Antrenman Programı Oluştur</button>
+               <button id="getPlan" class="btn btn-secondary">Beslenme Planı Hazırla</button>
+             </div>
+           </div>
+           
+           <!-- Buraya Sonuçlar Gelecek -->
+           <div id="nutritionResult" class="fade-in" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- Antrenman Programı Sonuçları -->
+      <div id="programResult" class="section fade-in" style="display:none;"></div>
+
+    </main>
+
+    <script type="module" src="scripts/profile.js"></script>
+  </body>
+</html>
